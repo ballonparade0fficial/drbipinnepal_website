@@ -21,9 +21,10 @@ export const contact = defineType({
     }),
     defineField({
       name: 'email',
-      title: 'Email address for visitors',
+      title: 'Contact-form recipient email',
       type: 'string',
       fieldset: 'details',
+      description: 'Used by the contact form, email card, and footer Gmail icon. Update this one field to change every visitor email link.',
       validation: (rule) => rule.required().email(),
     }),
     defineField({

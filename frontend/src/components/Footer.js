@@ -2,6 +2,7 @@ import React from "react";
 import { FiArrowRight, FiMail } from "react-icons/fi";
 import { FaGraduationCap, FaLinkedinIn } from "react-icons/fa";
 import { SiResearchgate } from "react-icons/si";
+import { getContactEmail } from "../config/contact";
 
 function FooterIconOrbit({ label, className = "", children }) {
   const letters = [...label];
@@ -35,6 +36,7 @@ function FooterIconOrbit({ label, className = "", children }) {
 
 function Footer({ content, quickLinks = [], isSubpage = false }) {
   const homePrefix = isSubpage ? "/" : "";
+  const contactEmail = getContactEmail(content.contact.email);
   const linkDescriptions = {
     hero: "Navigate to home page",
     about: "Learn about Dr. Bipin Nepal",
@@ -66,7 +68,7 @@ function Footer({ content, quickLinks = [], isSubpage = false }) {
         <div className="footer-social-column">
           <div className="footer-icons">
           <FooterIconOrbit label="Gmail" className="footer-icon-orbit-email">
-            <a className="footer-icon" href={`mailto:${content.contact.email}`} aria-label="Gmail">
+            <a className="footer-icon" href={`mailto:${contactEmail}`} aria-label="Gmail">
               <FiMail />
             </a>
           </FooterIconOrbit>
